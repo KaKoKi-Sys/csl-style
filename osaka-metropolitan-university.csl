@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http:// Johnston Style" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="ja-JP">
+  <info>
+    <title>Osaka Metropolitan University - Learning Center Style</title>
+    <title-short>OMU-LC</title-short>
+    <id>http://www.zotero.org/styles/osaka-metropolitan-university-learning-center</id>
+    <link href="http://www.zotero.org/styles/osaka-metropolitan-university-learning-center" rel="self"/>
+    <author>
+      <name>Gemini</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <updated>2026-06-25T00:00:00+09:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!-- マクロ定義 -->
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator="・" delimiter="・" initialize="false"/>
+      <label form="short" prefix="（" suffix="）"/>
+      <substitute>
+        <names variable="editor">
+          <name name-as-sort-order="all" sort-separator="・" delimiter="・" initialize="false"/>
+          <label form="short" suffix="編"/>
+        </names>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" delimiter="・" initialize="false"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title" form="short"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="issued-year">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- 本文中の引用（インテキスト・シテーション）のルール -->
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <layout prefix="（" suffix="）" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="author-short"/>
+        <text macro="issued-year"/>
+        <group prefix="p.">
+          <text variable="locator"/>
+        </group>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- 文献リスト（ビブリオグラフィー）の出力ルール -->
+  <bibliography hanging-indent="true" entry-spacing="0" line-spacing="2">
+    <sort>
+      <key macro="author"/>
+      <key macro="issued-year"/>
+    </sort>
+    <layout>
+      <text macro="author"/>
+      <text macro="issued-year" prefix="（" suffix="） "/>
+      <choose>
+        <!-- 1. 書籍（単行本） -->
+        <if type="book" match="any">
+          <choose>
+            <!-- 翻訳書の場合 -->
+            <if variable="translator" match="any">
+              <names variable="translator" suffix="訳 ">
+                <name delimiter="・" initialize="false"/>
+              </names>
+              <text variable="title" prefix="『" suffix="』"/>
+              <text variable="publisher" prefix=" "/>
+            </if>
+            <!-- 通常の書籍・編著 -->
+            <else>
+              <text variable="title" prefix="『" suffix="』"/>
+              <text variable="publisher" prefix=" "/>
+              <text variable="edition" prefix="（" suffix="）"/>
+            </else>
+          </choose>
+        </if>
+
+        <!-- 2. 編著の一部・章（チャプター） -->
+        <if type="chapter" match="any">
+          <text variable="title" prefix="「" suffix="」"/>
+          <names variable="editor" suffix="編 ">
+            <name delimiter="・" initialize="false"/>
+          </names>
+          <text variable="container-title" prefix="『" suffix="』"/>
+          <text variable="publisher" prefix=" "/>
+          <text variable="page" prefix="、"/>
+        </if>
+
+        <!-- 3. 雑誌論文 -->
+        <else-if type="article-journal" match="any">
+          <text variable="title" prefix="「" suffix="」"/>
+          <text variable="container-title" prefix="『" suffix="』"/>
+          <group prefix="">
+            <text variable="volume"/>
+            <text variable="issue" prefix="(" suffix=")"/>
+          </group>
+          <text variable="page" prefix=","/>
+        </else-if>
+
+        <!-- 4. 新聞記事 -->
+        <else-if type="article-newspaper" match="any">
+          <text variable="title" prefix="「" suffix="」"/>
+          <text variable="container-title" prefix="『" suffix="』"/>
+          <text variable="publisher-place" prefix="(" suffix=")"/>
+          <date variable="issued" prefix=" ">
+            <date-part name="month" suffix="月"/>
+            <date-part name="day" suffix="日"/>
+          </date>
+          <text variable="section" prefix="," suffix="刊"/>
+          <text variable="page" prefix="," suffix="面"/>
+        </else-if>
+
+        <!-- 5. インターネット・ウェブページ -->
+        <else-if type="webpage" match="any">
+          <text variable="title" prefix="「" suffix="」"/>
+          <text variable="URL" prefix="（" suffix="）"/>
+          <date variable="accessed" prefix="（" suffix="閲覧）">
+            <date-part name="year" suffix="年"/>
+            <date-part name="month" suffix="月"/>
+            <date-part name="day" suffix="日"/>
+          </date>
+        </else-if>
+
+        <!-- その他汎用 -->
+        <else>
+          <text variable="title" prefix="『" suffix="』"/>
+          <text variable="container-title" prefix="「" suffix="」"/>
+          <text variable="publisher"/>
+        </else>
+      </choose>
+      <text value=""/>
+    </layout>
+  </bibliography>
+</style>
